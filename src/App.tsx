@@ -6,6 +6,7 @@ import { QuickAddModal } from './components/layout/QuickAddModal';
 import { GlobalSearchModal } from './components/layout/GlobalSearchModal';
 import { AiMentorDrawer } from './components/layout/AiMentorDrawer';
 import { OnboardingPage } from './pages/OnboardingPage';
+import { LandingPage } from './pages/LandingPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { MyDayPage } from './pages/MyDayPage';
 import { PlannerPage } from './pages/PlannerPage';
@@ -23,9 +24,17 @@ function LockinWorkspace() {
   const { data, loading: dataLoading } = useLockin();
 
   const [route, setRoute] = useState<NavRoute>('overview');
+  const [showLanding, setShowLanding] = useState<boolean>(() => {
+    return localStorage.getItem('lockin_entered_workspace') !== '1';
+  });
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mentorOpen, setMentorOpen] = useState(false);
+
+  const enterWorkspace = () => {
+    localStorage.setItem('lockin_entered_workspace', '1');
+    setShowLanding(false);
+  };
 
   if (authLoading || dataLoading) {
     return (
@@ -33,6 +42,10 @@ function LockinWorkspace() {
         Loading LOCKIN Personal Operating System...
       </div>
     );
+  }
+
+  if (showLanding) {
+    return <LandingPage onEnterWorkspace={enterWorkspace} />;
   }
 
   if (data && !data.profile.onboarding_completed) {
@@ -44,6 +57,7 @@ function LockinWorkspace() {
       <AppShell
         activeRoute={route}
         onNavigate={setRoute}
+        onOpenLanding={() => setShowLanding(true)}
         onOpenQuickAdd={() => setQuickAddOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenMentor={() => setMentorOpen(true)}

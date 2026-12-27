@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useLockin } from '../context/LockinContext';
 import { Button, Card, Input, Select } from '../components/ui/Primitives';
+import { LockinLogo } from '../components/brand/LockinLogo';
 
 export function OnboardingPage() {
   const { data, updateProfile, updatePreferences, addGoal } = useLockin();
@@ -62,8 +63,8 @@ export function OnboardingPage() {
         className="w-full max-w-xl"
       >
         <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#123C32] text-[#F5F0E5] text-xs font-medium mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-[#B69A55]" /> LOCKIN Personal OS
+          <div className="flex justify-center mb-3">
+            <LockinLogo size="md" theme="light" showSubtitle />
           </div>
           <h1 className="font-editorial text-4xl text-[#102E27]">
             Calibrate your operating system

@@ -207,8 +207,8 @@ export function AnalyticsPage() {
               <Badge variant="gold">Past → Present → Potential</Badge>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 rounded-xl bg-[#F5F0E5]/80 border border-[#123C32]/10 space-y-1.5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 [perspective:1000px]">
+              <div className="p-4 rounded-xl bg-[#F5F0E5]/80 border border-[#123C32]/10 space-y-1.5 transition-transform duration-300 hover:-translate-y-1">
                 <div className="text-xs font-semibold uppercase text-[#102E27]/60">
                   Past Self (Prior Week)
                 </div>
@@ -220,7 +220,7 @@ export function AnalyticsPage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border-2 border-[#123C32] space-y-1.5">
+              <div className="p-4 rounded-xl bg-white border-2 border-[#123C32] space-y-1.5 shadow-sm transition-transform duration-300 hover:-translate-y-1">
                 <div className="text-xs font-semibold uppercase text-[#123C32]">
                   Present Self (Last 7 Days)
                 </div>
@@ -235,7 +235,7 @@ export function AnalyticsPage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#123C32] text-[#F5F0E5] space-y-1.5">
+              <div className="p-4 rounded-xl bg-gradient-to-br from-[#123C32] to-[#102E27] text-[#F5F0E5] border border-[#B69A55]/40 space-y-1.5 shadow-md transition-transform duration-300 hover:-translate-y-1">
                 <div className="text-xs font-semibold uppercase text-[#B69A55]">
                   Potential Self (Declared Targets)
                 </div>

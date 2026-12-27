@@ -25,6 +25,7 @@ import { cn, daysBetween, getTodayISO } from '../../lib/utils';
 import { useLockin } from '../../context/LockinContext';
 import { useAuth } from '../../context/AuthContext';
 import { Badge, Button } from '../ui/Primitives';
+import { LockinLogo } from '../brand/LockinLogo';
 
 export type NavRoute =
   | 'overview'
@@ -56,6 +57,7 @@ const NAV_ITEMS: { id: NavRoute; label: string; icon: React.ComponentType<{ clas
 export function AppShell({
   activeRoute,
   onNavigate,
+  onOpenLanding,
   onOpenQuickAdd,
   onOpenSearch,
   onOpenMentor,
@@ -63,6 +65,7 @@ export function AppShell({
 }: {
   activeRoute: NavRoute;
   onNavigate: (route: NavRoute) => void;
+  onOpenLanding?: () => void;
   onOpenQuickAdd: () => void;
   onOpenSearch: () => void;
   onOpenMentor: () => void;
@@ -103,15 +106,13 @@ export function AppShell({
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#102E27] text-[#F5F0E5] border-r border-[#123C32]">
         <div className="px-5 py-5 flex items-center justify-between border-b border-white/10">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#B69A55] text-[#102E27] flex items-center justify-center font-bold text-sm tracking-tight">
-              LI
-            </div>
-            <div>
-              <div className="font-semibold tracking-wide text-sm">LOCKIN</div>
-              <div className="text-[11px] text-[#E9DFC9]/65">Personal Operating System</div>
-            </div>
-          </div>
+          <button
+            onClick={onOpenLanding}
+            className="text-left hover:opacity-90 transition-opacity cursor-pointer"
+            title="View LOCKIN Launch Page"
+          >
+            <LockinLogo size="sm" theme="dark" showSubtitle />
+          </button>
         </div>
 
         <div className="px-3 py-3 border-b border-white/10">

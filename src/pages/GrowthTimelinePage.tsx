@@ -106,15 +106,15 @@ export function GrowthTimelinePage() {
             <h3 className="text-sm font-semibold flex items-center gap-2">
               <Award className="w-4 h-4 text-[#123C32]" /> Digital Achievements
             </h3>
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {data.achievements
                 .filter((a) => a.kind === 'digital')
                 .map((a) => (
                   <div
                     key={a.id}
-                    className={`p-3 rounded-xl border ${
+                    className={`p-3.5 rounded-xl border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${
                       a.unlocked
-                        ? 'bg-[#123C32] text-[#F5F0E5] border-[#123C32]'
+                        ? 'bg-gradient-to-br from-[#123C32] to-[#102E27] text-[#F5F0E5] border-[#B69A55]/50 shadow-sm'
                         : 'bg-[#F5F0E5]/70 border-[#123C32]/10'
                     }`}
                   >

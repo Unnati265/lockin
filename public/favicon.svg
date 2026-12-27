@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#102E27" />
+  <!-- Present-to-Future interlocking geometric trajectory -->
+  <path d="M18 44V20L32 12L46 20V30L32 22L24 26.6V40.5L32 45L46 37V44L32 52L18 44Z" fill="#E9DFC9" />
+  <path d="M32 22L46 14V23L32 31V22Z" fill="#B69A55" />
+  <circle cx="46" cy="14" r="3" fill="#B69A55" />
+</svg>
